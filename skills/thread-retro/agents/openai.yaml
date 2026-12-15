@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thread Retro"
+  short_description: "Recover dropped requests and draft a follow-up in T3"
+  default_prompt: "Use $thread-retro to check this thread for dropped work and prepare an editable follow-up without sending it."

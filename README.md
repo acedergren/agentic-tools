@@ -11,7 +11,7 @@
 **Portable Agent Skills, workflows, and automation for AI-assisted development**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Skills](https://img.shields.io/badge/Skills-41-brightgreen)](#skills)
+[![Skills](https://img.shields.io/badge/Skills-42-brightgreen)](#skills)
 [![Agents](https://img.shields.io/badge/Agents-2-blue)](#agents)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-SKILL.md-blue)](#agent-skills-standard)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Compatible-blueviolet)](https://claude.com/claude-code)
@@ -23,7 +23,7 @@
 
 ## What This Is
 
-`agentic-tools` is a curated library of 41 Agent Skills plus Claude Code agents, hooks, and workflow templates. It is built around the late-May 2026 Agent Skills model: each skill is a focused `SKILL.md` package with trigger-oriented metadata, progressive disclosure, optional scripts or references, and validation gates that keep install surfaces in sync.
+`agentic-tools` is a curated library of 42 Agent Skills plus Claude Code agents, hooks, and workflow templates. It is built around the late-May 2026 Agent Skills model: each skill is a focused `SKILL.md` package with trigger-oriented metadata, progressive disclosure, optional scripts or references, and validation gates that keep install surfaces in sync.
 
 The library has two jobs:
 
@@ -241,6 +241,7 @@ The install surfaces expose every registered skill package under `skills/`, incl
 | **[/shadcn-svelte](skills/shadcn-svelte/)** | Use when working with shadcn-svelte components, TanStack Table in Svelte 5, or Tailwind v4.1. Covers non-obvious reactiv |
 | **[/oci/sqlite-to-oracle-planner](skills/oci/sqlite-to-oracle-planner/)** | "migrate SQLite to Oracle", "replace better-sqlite3", "plan Oracle migration", "convert SQLite schema", or "find SQLite touch points" |
 | **[/tdd](skills/tdd/)** | Use when implementing features, fixing bugs, or adding deliberate test coverage. Enforces test-first (red-green-refactor |
+| **[/thread-retro](skills/thread-retro/)** | Find dropped requests after steering, follow interrupted work and open an editable follow-up draft in T3 Code. |
 | **[/write-natural-swedish](skills/write-natural-swedish/)** | Use when improving Swedish writing, Swedish translations, or Swedish product copy with natural contemporary phrasing |
 | **[/write-tests](skills/write-tests/)** | Use when adding or improving test coverage for existing source code without changing production behavior. Selects mock s |
 
@@ -417,7 +418,7 @@ agentic-tools/
 │   ├── secret-scan.mjs
 │   └── run-all.mjs
 │
-├── skills/                           # 41 Agent Skills, registered from top-level and OCI nested packages
+├── skills/                           # 42 Agent Skills, registered from top-level and OCI nested packages
 │   ├── README.md                     # Skill catalog and standards
 │   ├── oci/                          # OCI/Oracle ownership boundary
 │   │   ├── SKILL.md                  # OCI skill-pack router

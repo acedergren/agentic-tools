@@ -31,6 +31,7 @@ These skills chain into a complete implementation workflow:
 | **prd**           | PRD creation + validation     | 10-gate checklist, `--to-plan` generates task plans |
 | **orchestrate**   | Multi-agent team coordination | Wave-based execution with heartbeat monitoring      |
 | **phase-kickoff** | Phase scaffolding             | Creates branch, test shells, roadmap entry          |
+| **thread-retro** | Recover dropped requests after steering | Checks original criteria and prepares an unsent T3 draft |
 | **prod-readiness** | 5-agent release readiness review | Security + tests + perf + observability synthesis |
 
 ## Content & Framework Skills
@@ -115,6 +116,7 @@ CI validates that registry coverage stays in sync with the filesystem and docs.
 | **shadcn-svelte** | Use when working with shadcn-svelte components, TanStack Table in Svelte 5, or Tailwind v4.1. Covers non-obvious reactiv |
 | **oci/sqlite-to-oracle-planner** | "migrate SQLite to Oracle", "replace better-sqlite3", "plan Oracle migration", "convert SQLite schema", or "find SQLite touch points" |
 | **tdd** | Use when implementing features, fixing bugs, or adding deliberate test coverage. Enforces test-first (red-green-refactor |
+| **thread-retro** | Use when a long conversation may have lost tasks, constraints or decisions after steering. |
 | **write-tests** | Use when adding or improving test coverage for existing source code without changing production behavior. Selects mock s |
 
 ## Skill Quality Standards

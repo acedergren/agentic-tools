@@ -60,6 +60,7 @@ SKILLS=(
   "shadcn-svelte"
   "oci/sqlite-to-oracle-planner"
   "tdd"
+  "thread-retro"
   "write-natural-swedish"
   "write-tests"
 )
