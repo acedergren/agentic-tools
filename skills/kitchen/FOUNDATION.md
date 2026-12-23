@@ -49,7 +49,7 @@ Charlie writes every brief and invokes every kitchen routine on its own judgment
 | Full stop | Only when Alexander asks to stop at a ready PR | [kitchen](SKILL.md) | `/full-stop` Stop at a ready PR. Do not merge and do not arm auto-merge. |
 | Create verification | A repo or app has no verify skill, or a finding shows the verify skill missed something | [kitchen-recipes](../kitchen-recipes/SKILL.md) | `/create-verification-skill` Start from this finding. Add a counter-check that must fail. |
 | Swarm, arena, interrogate | Fan-out work, a bakeoff between designs, or a contested design | [kitchen-stations](../kitchen-stations/SKILL.md) | `/swarm`, `/arena` or `/interrogate` on gemini-4-neon. |
-| Graphics loop | Any graphics job | [kitchen-stations](../kitchen-stations/SKILL.md) | Run the kitchen graphics loop. gpt-6.3-astra builds. A claude-opus-5-5 or gemini-4-neon reviewer scores the new renders. Rerender until every score is at least 9/10. Alexander chooses. |
+| Graphics loop | Any graphics job | [kitchen-stations](../kitchen-stations/SKILL.md) | Run the kitchen graphics loop. gpt-6.3-astra builds. A claude-opus-5-6 or gemini-4-neon reviewer scores the new renders. Rerender until every score is at least 9/10. Alexander chooses. |
 | Commit and push early | Every build job | [kitchen-clean-as-you-go](../kitchen-clean-as-you-go/SKILL.md) | Commit each working part and push it to the job branch. Read the pushed SHA back from GitHub. |
 | Clean up | The end of every job | [kitchen-clean-as-you-go](../kitchen-clean-as-you-go/SKILL.md) | Remove your own temporary files. Keep the evidence. Ask before deleting anything that is not yours. |
 | Retro (aliases "thread retro", "what did we drop?", "trådretro") | Right after the verifier's PASS on the head SHA, before the PR is marked ready. Also after an interruption and before kitchen-bin-it | [kitchen-retro](../kitchen-retro/SKILL.md) | `delegate_task` to a model from another family than every builder: main thread <thread-id>, brief `~/.t3/kitchen/briefs/<thread-id>.md`, PR <n>, head <SHA>. Report only. |
@@ -191,7 +191,7 @@ This routine lives in [kitchen-stations](../kitchen-stations/SKILL.md). Astra bu
   2. Pass 1 builds the common foundations (environment, tonemapping, shadows, base materials) and locks them.
   3. Pass 2 builds two or three regions in parallel, in separate worktrees. Never let two agents change shared shaders at once.
   4. Each proposal carries before and after images (normal, skin, grayscale, motion) and GPU p50 and p95.
-  5. A claude-opus-5-5 or gemini-4-neon reviewer scores the new renders. Below 9/10 means rerender.
+  5. A claude-opus-5-6 or gemini-4-neon reviewer scores the new renders. Below 9/10 means rerender.
   6. Pass 3: Alexander chooses among the proposals. Subjective looks are not merged without his approval.
 - **Done.** The review score is at least 9/10 from another family, the budget held, the image pack is saved and Alexander's choice is recorded. Two rounds without improvement go to [kitchen-bin-it](../kitchen-bin-it/SKILL.md).
 
@@ -327,7 +327,7 @@ The full table is in [kitchen-stations](../kitchen-stations/SKILL.md).
 
 - Graphics is built only by gpt-6.3-astra. Without Astra quota the job waits.
 - All performance work goes to gemini-4-neon xhigh. Without quota the job waits.
-- Everything else is built by claude-opus-5-5 high, with gpt-6.1-sol xhigh as the default verifier.
+- Everything else is built by claude-opus-5-6 high, with gpt-6.1-sol xhigh as the default verifier.
 - No reviewer comes from the builder's family.
 - In T3 a verifier never runs in a new thread. It always runs as a fresh-context subagent inside the thread that owns the work (Alexander 2026-12-17 17:10).
 
@@ -337,7 +337,7 @@ The full table is in [kitchen-stations](../kitchen-stations/SKILL.md).
 | --- | --- | --- |
 | Alexander | The owner (restaurateur) | Sets the standard, answers every hard limit, lands every never auto-merged PR, and asks for full stop when he wants a ready PR |
 | Charlie | Conductor | Writes briefs, invokes routines, launches builders and verifiers. Arms auto-merge only at the gate. Never merges by hand, never uses `--admin` and never crosses a hard limit |
-| claude-opus-5-5 | Default builder | Writes on the job's own branch only |
+| claude-opus-5-6 | Default builder | Writes on the job's own branch only |
 | gpt-6.3-astra | Graphics builder | Writes on the job's own branch only |
 | gemini-4-neon | Performance builder and the swarm, arena and interrogate roles | Writes on the job's own branch only. Read-only on panels |
 | gpt-6.1-sol | Verifier | Read-only, fresh-context subagent in the owning thread, never pushes |

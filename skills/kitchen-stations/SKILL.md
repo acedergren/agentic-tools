@@ -9,10 +9,10 @@ One station, one job. Nobody cooks another station's dish.
 
 | Job type | Covers | Builder | Verifier |
 | --- | --- | --- | --- |
-| Graphics | All new graphics, 3D rendering, 3D modeling, code-made art assets | `gpt-6.3-astra` high, only | `claude-opus-5-5` or `gemini-4-neon`, never an OpenAI model |
-| Performance | Build and pipeline, app, backend and website performance | `gemini-4-neon` xhigh | `gpt-6.1-sol` xhigh or `claude-opus-5-5`, never Gemini |
-| Admin & maintenance | Low-complexity mechanical work: kitchen skill pack updates, persona/onboarding text, renaming TestFlight groups, doc edits, and similar tasks not requiring Opus-level reasoning | `claude-haiku` | `gpt-6.1-sol` xhigh or `gemini-4-neon` xhigh (never Anthropic; skip for non-code admin actions) |
-| Everything else | Anything not above (features, bugs, refactoring, CI) | `claude-opus-5-5` high | `gpt-6.1-sol` xhigh |
+| Graphics | All new graphics, 3D rendering, 3D modeling, code-made art assets | `gpt-6.3-astra` high, only | `claude-opus-5-6` or `gemini-4-neon`, never an OpenAI model |
+| Performance | Build and pipeline, app, backend and website performance | `gemini-4-neon` xhigh | `gpt-6.1-sol` xhigh or `claude-opus-5-6`, never Gemini |
+| Admin & maintenance | Low-complexity mechanical work: kitchen skill pack updates, persona/onboarding text, renaming TestFlight groups, doc edits, and similar tasks not requiring Opus-level reasoning | `claude-haiku-5-5` | `gpt-6.1-sol` xhigh or `gemini-4-neon` xhigh (never Anthropic; skip for non-code admin actions) |
+| Everything else | Anything not above (features, bugs, refactoring, CI) | `claude-opus-5-6` high | `gpt-6.1-sol` xhigh |
 
 - Out of quota on the station's builder: the job waits. Never hand it to another model.
 - A job that is both graphics and performance: ask Alexander before building.
