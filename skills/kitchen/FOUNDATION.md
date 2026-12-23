@@ -94,7 +94,7 @@ The default kitchen mode is poteto mode plus full send (Alexander 2026-12-17 17:
   3. Pick the station by job type.
   4. Build in small parts and commit each working part.
   5. Prove each condition by running the real artifact.
-  6. Push, open the PR and send it to [the pass](../kitchen-pass/SKILL.md) on the exact head SHA.
+  6. Push, open the PR as a draft and send it to [the pass](../kitchen-pass/SKILL.md) on the exact head SHA.
   7. After PASS, delegate the [retro](#retro). Mark the PR ready only on SEND for the current head.
   8. Arm [auto-merge](#auto-merge) on that head. Never merge by hand, never publish, never rerun CI by hand.
   9. If Alexander pushes back, disarm auto-merge, mark the PR draft and prefix the title with `WIP:` before investigating.
@@ -255,7 +255,7 @@ This routine lives in [kitchen-recipes](../kitchen-recipes/SKILL.md).
   3. Write a title that states the outcome.
   4. Open the body with the problem, then a short fix, then a Verification section with proof, then the builder models with `Job-type:` and `Built-by:`.
   5. Scan for secrets.
-  6. Open it as a real PR, not a draft.
+  6. Open it as a draft. Mark it ready only after the retro returns SEND.
 - **Done.** The PR exists with a complete English body and no secrets.
 
 ### Modernize, rework or close
@@ -268,7 +268,7 @@ This routine lives in [kitchen-clean-as-you-go](../kitchen-clean-as-you-go/SKILL
   2. Read the goal, reviews, diff and base changes since the branch diverged.
   3. Choose modernize, rework or close.
   4. Rebase in a disposable worktree if needed, compare with `git range-diff` and run focused checks.
-  5. Push to the job's own PR branch only. A rebase that needs a force-push waits for Alexander's yes, because [AGENTS.md](https://github.com/acedergren/ac-ci/blob/main/AGENTS.md) forbids agent force-pushes.
+  5. Push to the job's own PR branch only. After a rebase, use `--force-with-lease`, never plain `--force`, and only where the repo's AGENTS.md allows it. In ac-ci a force-push waits for Alexander's yes, because its [AGENTS.md](https://github.com/acedergren/ac-ci/blob/main/AGENTS.md) forbids agent force-pushes.
   6. Closing needs Alexander's yes.
 - **Done.** The disposition is stated first with evidence, and the new head has a fresh verdict.
 

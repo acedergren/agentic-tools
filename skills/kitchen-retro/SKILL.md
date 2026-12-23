@@ -43,8 +43,8 @@ Head: <40-character SHA>
    - **Lowered ambition.** Compare what was asked with what was accepted. A narrower sample, a changed metric or a milestone standing in for the goal lowers ambition unless Alexander approved it.
 5. Reconcile every line against the delivered artifact on the exact head SHA, with run evidence. A claim, a started job or "done" does not count.
 6. Give the verdict.
-   - **SEND.** Every line is delivered, or Alexander replaced, struck or parked it.
-   - **HOLD.** Any line is dropped, unclear or open, or the ambition is lowered. The PR goes back to its station, never to Alexander.
+   - **SEND.** The verifier has posted PASS or PASS+NOTES on this head SHA, and every line is delivered, or Alexander replaced, struck or parked it.
+   - **HOLD.** The current head has no PASS, any line is dropped, unclear or open, or the ambition is lowered. The PR goes back to its station, never to Alexander.
 7. Replace only the `## Retro` section of the PR body and keep every other section, including the original brief mirror. Include the head SHA, the brief source, the ledger and the verdict.
 8. End with the verdict as your final reply: `SEND <head SHA>` or `HOLD: <n> items <head SHA>`, with a link to the PR section. Do not post it with `t3_thread_send`.
 
@@ -74,7 +74,7 @@ Only then may the PR be marked ready and armed for auto-merge. This is the final
 
 ## When to Use
 
-Load this skill when the verifier has posted PASS on the head SHA. Do NOT load this skill when verification is still pending or failed.
+Load this skill when the verifier has posted PASS on the head SHA, or for any other trigger above. Only a retro that runs after PASS on the current head may return SEND. When verification is pending or failed, the retro reports its ledger and returns HOLD.
 
 ## Arguments
 

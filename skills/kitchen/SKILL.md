@@ -9,7 +9,7 @@ Every plate is the same every night. Every job runs the same line, and no step i
 
 Read [FOUNDATION.md](FOUNDATION.md) for the aspiration, the hard limits that need Alexander's yes, the saved invocations Charlie puts in briefs, the routines and the brigade.
 
-The default mode is poteto mode plus full send. A PR that clears the gate auto-merges. Full stop, which stops at a ready PR, runs only when Alexander asks for it.
+The default mode in acedergren repos is poteto mode plus full send, without Alexander having to say it. PRs open as drafts and are marked ready only on the retro's SEND. A PR that clears the gate auto-merges. Full stop, which stops at a ready PR, runs only when Alexander asks for it.
 
 ## The line
 
@@ -49,7 +49,8 @@ None. Read the job's brief and repo instead.
 ## Anti-Patterns
 
 - NEVER skip mise en place because the change looks small.
-- NEVER merge with `--admin`, force-push, or merge by hand.
+- NEVER merge with `--admin` or merge by hand.
+- NEVER force-push, except `--force-with-lease` to the job's own PR branch after a rebase, where the repo's AGENTS.md allows it. Never to `main` or anyone else's branch.
 - NEVER let the builder's own family verify its work.
 
 ## pstack

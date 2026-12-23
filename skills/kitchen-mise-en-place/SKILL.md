@@ -37,7 +37,7 @@ Nothing goes on the stove until the station is set. Check all four before the fi
    ```
 
    Main is green when every line says `ok` and the required list is not empty.
-4. **Job type.** Classify the job as graphics, performance or everything else with [kitchen-stations](../kitchen-stations/SKILL.md). Both graphics and performance: ask Alexander.
+4. **Job type.** Classify the job as graphics, performance, admin & maintenance or everything else with [kitchen-stations](../kitchen-stations/SKILL.md). Both graphics and performance: ask Alexander.
 
 If any check fails, stop now and say which one. Do not stop halfway through a build for something this list would have caught.
 
