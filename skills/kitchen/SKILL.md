@@ -50,7 +50,7 @@ None. Read the job's brief and repo instead.
 
 - NEVER skip mise en place because the change looks small.
 - NEVER merge with `--admin` or merge by hand.
-- NEVER force-push, except `--force-with-lease` to the job's own PR branch after a rebase, where the repo's AGENTS.md allows it. Never to `main` or anyone else's branch.
+- NEVER force-push, except `--force-with-lease` to the job's own PR branch after a rebase, where the repo's AGENTS.md allows it or Alexander has said yes to that one push. Never to `main` or anyone else's branch.
 - NEVER let the builder's own family verify its work.
 
 ## pstack

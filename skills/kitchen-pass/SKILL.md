@@ -22,6 +22,8 @@ Verdict: PASS | PASS+NOTES | FAIL <40-character head SHA>
 Verifier: <model id>
 ```
 
+PASS+NOTES counts as PASS wherever the kitchen skills say PASS.
+
 ## The thermometer
 
 The pass needs both green required checks on the head and the verdict. Required checks run on the ACCI runners: [runner classes](https://github.com/acedergren/ac-ci/blob/main/README.md), [runner image](https://github.com/acedergren/ac-ci/blob/main/image/README.md), [image tag](https://github.com/acedergren/ac-ci/blob/main/infra/variables.tf). The approval rules are in [APPROVAL_POLICY.md](https://github.com/acedergren/ac-ci/blob/main/APPROVAL_POLICY.md) and the workflow guard in [workflow-guard](https://github.com/acedergren/ac-ci/blob/main/docs/workflow-guard.md).

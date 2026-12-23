@@ -44,7 +44,7 @@ Head: <40-character SHA>
 5. Reconcile every line against the delivered artifact on the exact head SHA, with run evidence. A claim, a started job or "done" does not count.
 6. Give the verdict.
    - **SEND.** The verifier has posted PASS or PASS+NOTES on this head SHA, and every line is delivered, or Alexander replaced, struck or parked it.
-   - **HOLD.** The current head has no PASS, any line is dropped, unclear or open, or the ambition is lowered. The PR goes back to its station, never to Alexander.
+   - **HOLD.** The current head has no PASS or PASS+NOTES, any line is dropped, unclear or open, or the ambition is lowered. The PR goes back to its station, never to Alexander.
 7. Replace only the `## Retro` section of the PR body and keep every other section, including the original brief mirror. Include the head SHA, the brief source, the ledger and the verdict.
 8. End with the verdict as your final reply: `SEND <head SHA>` or `HOLD: <n> items <head SHA>`, with a link to the PR section. Do not post it with `t3_thread_send`.
 
@@ -58,6 +58,10 @@ States: delivered, replaced, struck, parked, dropped, unclear, open
 The main thread marks the PR ready and arms auto-merge only on a SEND that names its current head. A missing verdict, a failed or cancelled child, or a verdict that names another SHA counts as HOLD. T3 does not enforce this gate. The main thread follows it as a rule.
 
 ## Definition of done
+
+A retro that runs without a PASS on the current head is done when its ledger and HOLD are reported. It never opens the gate.
+
+For SEND, all of these hold:
 
 - Every line of the original brief and its changes has evidence on the head SHA.
 - No line is dropped, unclear or open.
@@ -74,7 +78,7 @@ Only then may the PR be marked ready and armed for auto-merge. This is the final
 
 ## When to Use
 
-Load this skill when the verifier has posted PASS on the head SHA, or for any other trigger above. Only a retro that runs after PASS on the current head may return SEND. When verification is pending or failed, the retro reports its ledger and returns HOLD.
+Load this skill when the verifier has posted PASS on the head SHA, or for any other trigger above. Only a retro that runs after PASS or PASS+NOTES on the current head may return SEND. When verification is pending or failed, the retro reports its ledger and returns HOLD.
 
 ## Arguments
 
