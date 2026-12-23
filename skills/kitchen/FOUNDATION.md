@@ -146,7 +146,7 @@ Full send runs to the goal and stops at every hard limit. Unlike the T-Stack ver
 - **Trigger.** The builder reports ready for the pass, or a new head is pushed after review.
 - **Steps.**
   1. Record the head SHA and the builder models.
-  2. Pick the reviewer by builder family. Opus builds go to gpt-6.1-sol xhigh. Neon builds go to Sol or Opus. Astra builds go to Opus or Neon. Never an Auto model. Use a fresh-context, read-only subagent in the owning thread, started with `delegate_task`.
+  2. Pick the reviewer by builder family. Opus builds go to gpt-6.2-sol xhigh. Neon builds go to Sol or Opus. Astra builds go to Opus or Neon. Never an Auto model. Use a fresh-context, read-only subagent in the owning thread, started with `delegate_task`.
   3. Send the intent, the brief path `~/.t3/kitchen/briefs/<thread-id>.md`, base SHA, head SHA, check results and what is out of scope. Any line of the original brief or its changes that is dropped, unclear or open is a blocker.
   4. Verify each finding. Fix agreed blocker and should findings with the smallest change. Dispute with file:line or output. Decline nits in one line.
   5. Run another round only for open blocker or should findings or changed behavior, on the new head.
@@ -328,8 +328,8 @@ The full table is in [kitchen-stations](../kitchen-stations/SKILL.md).
 
 - Graphics is built only by gpt-6.3-astra. Without Astra quota the job waits.
 - All performance work goes to gemini-4-neon xhigh. Without quota the job waits.
-- Admin & maintenance is built by claude-haiku-5-5, with gpt-6.1-sol xhigh or gemini-4-neon xhigh as the verifier. Non-code admin actions skip verification.
-- Everything else is built by claude-opus-5-6 high, with gpt-6.1-sol xhigh as the default verifier.
+- Admin & maintenance is built by claude-haiku-5-5, with gpt-6.2-sol xhigh or gemini-4-neon xhigh as the verifier. Non-code admin actions skip verification.
+- Everything else is built by claude-opus-5-6 high, with gpt-6.2-sol xhigh as the default verifier.
 - No reviewer comes from the builder's family.
 - In T3 a verifier never runs in a new thread. It always runs as a fresh-context subagent inside the thread that owns the work (Alexander 2026-12-17 17:10).
 
@@ -342,7 +342,7 @@ The full table is in [kitchen-stations](../kitchen-stations/SKILL.md).
 | claude-opus-5-6 | Default builder | Writes on the job's own branch only |
 | gpt-6.3-astra | Graphics builder | Writes on the job's own branch only |
 | gemini-4-neon | Performance builder and the swarm, arena and interrogate roles | Writes on the job's own branch only. Read-only on panels |
-| gpt-6.1-sol | Verifier | Read-only, fresh-context subagent in the owning thread, never pushes |
+| gpt-6.2-sol | Verifier | Read-only, fresh-context subagent in the owning thread, never pushes |
 | Harald | Home Assistant | Works only on Alexander's request |
 | Håkan | Private finances | Works only on Alexander's request |
 | dr eggbot v2 | Bot design | Works only on Alexander's request |
