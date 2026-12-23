@@ -49,7 +49,7 @@ Charlie writes every brief and invokes every kitchen routine on its own judgment
 | Full stop | Only when Alexander asks to stop at a ready PR | [kitchen](SKILL.md) | `/full-stop` Stop at a ready PR. Do not merge and do not arm auto-merge. |
 | Create verification | A repo or app has no verify skill, or a finding shows the verify skill missed something | [kitchen-recipes](../kitchen-recipes/SKILL.md) | `/create-verification-skill` Start from this finding. Add a counter-check that must fail. |
 | Swarm, arena, interrogate | Fan-out work, a bakeoff between designs, or a contested design | [kitchen-stations](../kitchen-stations/SKILL.md) | `/swarm`, `/arena` or `/interrogate` on gemini-4-neon. |
-| Graphics loop | Any graphics job | [kitchen-stations](../kitchen-stations/SKILL.md) | Run the kitchen graphics loop. gpt-6.3-astra builds. A claude-opus-5-5 or gemini-4-neon reviewer scores the new renders. Rerender until every score is at least 9/10. Alexander chooses. |
+| Graphics loop | Any graphics job | [kitchen-stations](../kitchen-stations/SKILL.md) | Run the kitchen graphics loop. gpt-6.3-astra builds. A claude-opus-5-6 or gemini-4-neon reviewer scores the new renders. Rerender until every score is at least 9/10. Alexander chooses. |
 | Commit and push early | Every build job | [kitchen-clean-as-you-go](../kitchen-clean-as-you-go/SKILL.md) | Commit each working part and push it to the job branch. Read the pushed SHA back from GitHub. |
 | Clean up | The end of every job | [kitchen-clean-as-you-go](../kitchen-clean-as-you-go/SKILL.md) | Remove your own temporary files. Keep the evidence. Ask before deleting anything that is not yours. |
 | Retro (aliases "thread retro", "what did we drop?", "trådretro") | Right after the verifier's PASS on the head SHA, before the PR is marked ready. Also after an interruption and before kitchen-bin-it | [kitchen-retro](../kitchen-retro/SKILL.md) | `delegate_task` to a model from another family than every builder: main thread <thread-id>, brief `~/.t3/kitchen/briefs/<thread-id>.md`, PR <n>, head <SHA>. Report only. |
@@ -94,7 +94,7 @@ The default kitchen mode is poteto mode plus full send (Alexander 2026-12-17 17:
   3. Pick the station by job type.
   4. Build in small parts and commit each working part.
   5. Prove each condition by running the real artifact.
-  6. Push, open the PR and send it to [the pass](../kitchen-pass/SKILL.md) on the exact head SHA.
+  6. Push, open the PR as a draft and send it to [the pass](../kitchen-pass/SKILL.md) on the exact head SHA.
   7. After PASS, delegate the [retro](#retro). Mark the PR ready only on SEND for the current head.
   8. Arm [auto-merge](#auto-merge) on that head. Never merge by hand, never publish, never rerun CI by hand.
   9. If Alexander pushes back, disarm auto-merge, mark the PR draft and prefix the title with `WIP:` before investigating.
@@ -146,7 +146,7 @@ Full send runs to the goal and stops at every hard limit. Unlike the T-Stack ver
 - **Trigger.** The builder reports ready for the pass, or a new head is pushed after review.
 - **Steps.**
   1. Record the head SHA and the builder models.
-  2. Pick the reviewer by builder family. Opus builds go to gpt-6.1-sol xhigh. Neon builds go to Sol or Opus. Astra builds go to Opus or Neon. Never an Auto model. Use a fresh-context, read-only subagent in the owning thread, started with `delegate_task`.
+  2. Pick the reviewer by builder family. Opus builds go to gpt-6.2-sol xhigh. Neon builds go to Sol or Opus. Astra builds go to Opus or Neon. Never an Auto model. Use a fresh-context, read-only subagent in the owning thread, started with `delegate_task`.
   3. Send the intent, the brief path `~/.t3/kitchen/briefs/<thread-id>.md`, base SHA, head SHA, check results and what is out of scope. Any line of the original brief or its changes that is dropped, unclear or open is a blocker.
   4. Verify each finding. Fix agreed blocker and should findings with the smallest change. Dispute with file:line or output. Decline nits in one line.
   5. Run another round only for open blocker or should findings or changed behavior, on the new head.
@@ -157,14 +157,15 @@ Full send runs to the goal and stops at every hard limit. Unlike the T-Stack ver
 
 This routine is [kitchen-retro](../kitchen-retro/SKILL.md), the final check at the pass. It is adapted from Alexander's `thread-retro` skill (acedergren/agentic-tools, `skills/thread-retro/SKILL.md` at `f2d8d52`). Like the Sol loop and council, the main thread delegates it as a T3 child with `delegate_task`, never a provider-native subagent, on a model whose family differs from every builder on the PR. The child gets only the main thread ID, the brief path, the PR number and the head SHA.
 
-- **Trigger.** Right after the verifier's PASS on the head SHA and before the PR is marked ready. Also after an interruption or a thread switch, before kitchen-bin-it, and before the pass on long threads with several corrections.
+- **Trigger.** Right after the verifier's PASS on the head SHA and before the PR is marked ready. Also after an interruption or a thread switch, before kitchen-bin-it, and before the pass on long threads with several corrections. Only a retro that runs after PASS or PASS+NOTES on the current head may return SEND.
 - **Steps.**
   1. Load the original brief and its changes from `~/.t3/kitchen/briefs/<thread-id>.md`, or from the PR body mirror when the file is missing. HOLD only if neither has it. Record the source.
   2. Read the main thread by ID, read-only, then every child listed by `t3_thread_list` with `includeSubagents` whose `parentThreadId` is the main thread. A child's final result counts as delivered.
   3. Build the ledger, check for lost acceptance criteria, handoffs without an owner and lowered ambition, and reconcile every line against the head SHA.
   4. Replace only the `## Retro` section of the PR body, with the head SHA and brief source.
-  5. End with the verdict as the child's final reply: `SEND <head SHA>` or `HOLD: <n> items <head SHA>`. No `t3_thread_send`.
-- **Done.** Every line of the original brief has evidence on the head SHA, none is dropped, unclear or open, the ambition is not lowered without Alexander's approval, and the retro section is in the PR. The main thread marks the PR ready and arms auto-merge only on SEND for the current head. A missing verdict, a failed or cancelled child, or a stale SHA counts as HOLD. T3 does not enforce this gate; the main thread follows it as a rule. The retro is report only and never fixes anything. A follow-up prompt link and run mode are never automatic.
+  5. Return SEND only when the verifier has posted PASS or PASS+NOTES on the current head and every line is delivered, or Alexander replaced, struck or parked it. Otherwise return HOLD, also when verification is pending or failed.
+  6. End with the verdict as the child's final reply: `SEND <head SHA>` or `HOLD: <n> items <head SHA>`. No `t3_thread_send`.
+- **Done.** A retro that runs without a PASS on the current head is done when its ledger and HOLD are reported. It never opens the gate. For SEND, every line of the original brief has evidence on the head SHA, none is dropped, unclear or open, the ambition is not lowered without Alexander's approval, and the retro section is in the PR. The main thread marks the PR ready and arms auto-merge only on SEND for the current head. A missing verdict, a failed or cancelled child, or a stale SHA counts as HOLD. T3 does not enforce this gate; the main thread follows it as a rule. The retro is report only and never fixes anything. A follow-up prompt link and run mode are never automatic.
 
 ### Create verification
 
@@ -191,7 +192,7 @@ This routine lives in [kitchen-stations](../kitchen-stations/SKILL.md). Astra bu
   2. Pass 1 builds the common foundations (environment, tonemapping, shadows, base materials) and locks them.
   3. Pass 2 builds two or three regions in parallel, in separate worktrees. Never let two agents change shared shaders at once.
   4. Each proposal carries before and after images (normal, skin, grayscale, motion) and GPU p50 and p95.
-  5. A claude-opus-5-5 or gemini-4-neon reviewer scores the new renders. Below 9/10 means rerender.
+  5. A claude-opus-5-6 or gemini-4-neon reviewer scores the new renders. Below 9/10 means rerender.
   6. Pass 3: Alexander chooses among the proposals. Subjective looks are not merged without his approval.
 - **Done.** The review score is at least 9/10 from another family, the budget held, the image pack is saved and Alexander's choice is recorded. Two rounds without improvement go to [kitchen-bin-it](../kitchen-bin-it/SKILL.md).
 
@@ -255,7 +256,7 @@ This routine lives in [kitchen-recipes](../kitchen-recipes/SKILL.md).
   3. Write a title that states the outcome.
   4. Open the body with the problem, then a short fix, then a Verification section with proof, then the builder models with `Job-type:` and `Built-by:`.
   5. Scan for secrets.
-  6. Open it as a real PR, not a draft.
+  6. Open it as a draft. Mark it ready only after the retro returns SEND.
 - **Done.** The PR exists with a complete English body and no secrets.
 
 ### Modernize, rework or close
@@ -268,7 +269,7 @@ This routine lives in [kitchen-clean-as-you-go](../kitchen-clean-as-you-go/SKILL
   2. Read the goal, reviews, diff and base changes since the branch diverged.
   3. Choose modernize, rework or close.
   4. Rebase in a disposable worktree if needed, compare with `git range-diff` and run focused checks.
-  5. Push to the job's own PR branch only. A rebase that needs a force-push waits for Alexander's yes, because [AGENTS.md](https://github.com/acedergren/ac-ci/blob/main/AGENTS.md) forbids agent force-pushes.
+  5. Push to the job's own PR branch only. After a rebase, use `--force-with-lease`, never plain `--force`, and only where the repo's AGENTS.md allows it. Where AGENTS.md forbids it, as in [ac-ci](https://github.com/acedergren/ac-ci/blob/main/AGENTS.md), stop and ask Alexander. A yes covers that one push: the agent that owns the job makes it with `--force-with-lease` to the same branch.
   6. Closing needs Alexander's yes.
 - **Done.** The disposition is stated first with evidence, and the new head has a fresh verdict.
 
@@ -327,7 +328,8 @@ The full table is in [kitchen-stations](../kitchen-stations/SKILL.md).
 
 - Graphics is built only by gpt-6.3-astra. Without Astra quota the job waits.
 - All performance work goes to gemini-4-neon xhigh. Without quota the job waits.
-- Everything else is built by claude-opus-5-5 high, with gpt-6.1-sol xhigh as the default verifier.
+- Admin & maintenance is built by claude-haiku-5-5, with gpt-6.2-sol xhigh or gemini-4-neon xhigh as the verifier. Non-code admin actions skip verification.
+- Everything else is built by claude-opus-5-6 high, with gpt-6.2-sol xhigh as the default verifier.
 - No reviewer comes from the builder's family.
 - In T3 a verifier never runs in a new thread. It always runs as a fresh-context subagent inside the thread that owns the work (Alexander 2026-12-17 17:10).
 
@@ -337,10 +339,10 @@ The full table is in [kitchen-stations](../kitchen-stations/SKILL.md).
 | --- | --- | --- |
 | Alexander | The owner (restaurateur) | Sets the standard, answers every hard limit, lands every never auto-merged PR, and asks for full stop when he wants a ready PR |
 | Charlie | Conductor | Writes briefs, invokes routines, launches builders and verifiers. Arms auto-merge only at the gate. Never merges by hand, never uses `--admin` and never crosses a hard limit |
-| claude-opus-5-5 | Default builder | Writes on the job's own branch only |
+| claude-opus-5-6 | Default builder | Writes on the job's own branch only |
 | gpt-6.3-astra | Graphics builder | Writes on the job's own branch only |
 | gemini-4-neon | Performance builder and the swarm, arena and interrogate roles | Writes on the job's own branch only. Read-only on panels |
-| gpt-6.1-sol | Verifier | Read-only, fresh-context subagent in the owning thread, never pushes |
+| gpt-6.2-sol | Verifier | Read-only, fresh-context subagent in the owning thread, never pushes |
 | Harald | Home Assistant | Works only on Alexander's request |
 | Håkan | Private finances | Works only on Alexander's request |
 | dr eggbot v2 | Bot design | Works only on Alexander's request |

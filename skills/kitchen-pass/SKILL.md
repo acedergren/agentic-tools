@@ -22,6 +22,8 @@ Verdict: PASS | PASS+NOTES | FAIL <40-character head SHA>
 Verifier: <model id>
 ```
 
+PASS+NOTES counts as PASS wherever the kitchen skills say PASS.
+
 ## The thermometer
 
 The pass needs both green required checks on the head and the verdict. Required checks run on the ACCI runners: [runner classes](https://github.com/acedergren/ac-ci/blob/main/README.md), [runner image](https://github.com/acedergren/ac-ci/blob/main/image/README.md), [image tag](https://github.com/acedergren/ac-ci/blob/main/infra/variables.tf). The approval rules are in [APPROVAL_POLICY.md](https://github.com/acedergren/ac-ci/blob/main/APPROVAL_POLICY.md) and the workflow guard in [workflow-guard](https://github.com/acedergren/ac-ci/blob/main/docs/workflow-guard.md).
@@ -31,7 +33,7 @@ The pass needs both green required checks on the head and the verdict. Required 
 Record both on every PR, as commit trailers or PR-body fields:
 
 ```text
-Job-type: graphics | performance | everything else
+Job-type: graphics | performance | admin & maintenance | everything else
 Built-by: <model id>, <effort>
 ```
 
@@ -60,7 +62,7 @@ Full send is the default. Arm GitHub auto-merge only when all three hold on the 
 gh pr merge <n> --auto --squash --match-head-commit <head SHA>
 ```
 
-Never `--admin`, and never a merge by hand. A new commit drops the gate: run `gh pr merge <n> --disable-auto` before pushing it, then taste and retro the new head. When Alexander asks for full stop, mark the PR ready and stop there.
+Never `--admin`, and never a merge by hand. A new commit drops the gate: run `gh pr merge <n> --disable-auto` before pushing it, then taste and retro the new head. When Alexander asks for full stop, mark the PR ready after SEND and stop there.
 
 ### Never auto-merged
 
