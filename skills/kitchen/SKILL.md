@@ -34,6 +34,25 @@ brief -> mise en place -> station (model + pstack) -> ACCI -> pass -> retro -> a
 - [kitchen-bin-it](../kitchen-bin-it/SKILL.md): two failed passes on one dish, stop.
 - [kitchen-stars](../kitchen-stars/SKILL.md): how the kitchen is measured.
 
+## Theo's prompt skills
+
+These skills are part of the kitchen. They come from [Theo's prompt thread](https://x.com/theo/status/2136193752117252340) and his own follow-up replies, one prompt per reply. Start at [theo-prompt-skills](../theo-prompt-skills/SKILL.md), which lists them in his order. Theo marks the compute audit "Do this one first".
+
+| Skill | What it does |
+| --- | --- |
+| [agent-history-retention](../agent-history-retention/SKILL.md) | Keep agent history for at least 6 months on every machine. |
+| [compute-wins](../compute-wins/SKILL.md) | Audit history for CPU, RAM, and compute bottlenecks. |
+| [tool-call-wins](../tool-call-wins/SKILL.md) | Audit history for slow tool calls. |
+| [ten-x-win-hunt](../ten-x-win-hunt/SKILL.md) | Hunt hidden 10x runtime wins. |
+| [history-to-evals](../history-to-evals/SKILL.md) | Turn recurring agent failures into evals. |
+| [slop-audit](../slop-audit/SKILL.md) | Read-only slop audit. Report only. |
+| [cost-and-perf-wins](../cost-and-perf-wins/SKILL.md) | Cost and latency wins, each challenged first. |
+| [stale-pr-issue-cleanup](../stale-pr-issue-cleanup/SKILL.md) | Propose closing stale PRs and issues, and close only after approval. |
+| [test-suite-purge](../test-suite-purge/SKILL.md) | Find tests to keep, trim, or delete. |
+| [ci-speed-wins](../ci-speed-wins/SKILL.md) | Make CI at least 2x faster, aiming for 4x. |
+
+They run inside the kitchen line. A prompt that says to merge or close does not skip the pass, and full stop still runs only when Alexander asks for it.
+
 ## T-Stack principles
 
 Pending. This section is a placeholder for the T-Stack (https://github.com/t3dotgg/tstack) principles, which arrive in a follow-up commit. T-Stack is reference only, as in [FOUNDATION.md](FOUNDATION.md) section 3. Until then this section adds no rules.
