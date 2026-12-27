@@ -63,6 +63,7 @@ Charlie writes every brief and invokes every kitchen routine on its own judgment
 | [kitchen-mise-en-place](../kitchen-mise-en-place/SKILL.md) | Preflight before any build |
 | [kitchen-stations](../kitchen-stations/SKILL.md) | Job type to builder to verifier family |
 | [kitchen-taste](../kitchen-taste/SKILL.md) | Design choices left open by the brief and alternatives considered |
+| [kitchen-inventory](../kitchen-inventory/SKILL.md) | What a list of terms means for the repo, what exists and what to do first |
 | [kitchen-pass](../kitchen-pass/SKILL.md) | The tasting before a PR leaves |
 | [kitchen-recipes](../kitchen-recipes/SKILL.md) | A fault seen twice becomes a check |
 | [kitchen-clean-as-you-go](../kitchen-clean-as-you-go/SKILL.md) | One PR per station, no leftovers |

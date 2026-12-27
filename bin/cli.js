@@ -22,6 +22,7 @@ const SKILLS = [
   "kitchen",
   "kitchen-bin-it",
   "kitchen-clean-as-you-go",
+  "kitchen-inventory",
   "kitchen-mise-en-place",
   "kitchen-pass",
   "kitchen-recipes",
