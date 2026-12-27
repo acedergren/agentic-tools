@@ -41,6 +41,7 @@ SKILLS=(
   "kitchen-retro"
   "kitchen-stars"
   "kitchen-stations"
+  "kitchen-taste"
   "oci/infrastructure-as-code"
   "oci/landing-zones"
   "migrate"

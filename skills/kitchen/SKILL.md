@@ -29,6 +29,7 @@ brief -> mise en place -> station (model + pstack) -> ACCI -> pass -> retro -> a
 
 ## Standing rules
 
+- [kitchen-taste](../kitchen-taste/SKILL.md) runs throughout implementation. Track open design choices and report them with alternatives at handoff.
 - [kitchen-recipes](../kitchen-recipes/SKILL.md): a fault seen twice becomes a check.
 - [kitchen-clean-as-you-go](../kitchen-clean-as-you-go/SKILL.md): one PR per station, no leftovers.
 - [kitchen-bin-it](../kitchen-bin-it/SKILL.md): two failed passes on one dish, stop.

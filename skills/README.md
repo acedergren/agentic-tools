@@ -112,6 +112,7 @@ CI validates that registry coverage stays in sync with the filesystem and docs.
 | **kitchen-retro** | Use when a PR is about to be sent to service (marked ready and armed for auto-merge), or when the user says "retro", "what did we drop" or "is everything delivered". The final gate: proves every requirement and promise in the thread was delivered, nothing dropped, ambition not lowered. |
 | **kitchen-stars** | Use when asked for first-pass PASS rate, escapes after merge or time from brief to PASS, or when the user says "kitchen stars", "how are we doing" or "kitchen metrics". Computes the measures the same way every time from GitHub data. |
 | **kitchen-stations** | Use when choosing who builds or who verifies a job, and when a builder model is out of quota, or when the user says "which model", "who builds this" or "out of quota". Maps job type to builder model and verifier family. |
+| **kitchen-taste** | Use when implementing a Kitchen brief or when asked to "track design decisions" or "list the alternatives". Record choices the prompt leaves open and report them at handoff. |
 | **orchestrate** | Use when executing a multi-task implementation plan with parallel agents. Coordinates task assignment, wave sequencing,  |
 | **phase-kickoff** | Use when starting a new development phase or sprint that needs branch creation, TDD test shell, and roadmap entry done t |
 | **prd** | Use when creating, updating, validating, or phasing a PRD. Drives interactive discovery, technical architecture, phasing |

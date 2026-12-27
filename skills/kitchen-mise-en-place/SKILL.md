@@ -41,6 +41,8 @@ Nothing goes on the stove until the station is set. Check all four before the fi
 
 If any check fails, stop now and say which one. Do not stop halfway through a build for something this list would have caught.
 
+Before the first implementation choice, start [kitchen-taste](../kitchen-taste/SKILL.md) and carry the list through handoff.
+
 ## When to Use
 
 Load this skill when a new job starts, before any edit. Do NOT load this skill when the job is already past its first edit; resume at the station instead.
