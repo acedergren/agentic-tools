@@ -57,13 +57,12 @@ Charlie writes every brief and invokes every kitchen routine on its own judgment
 
 ## 3. The kitchen as conceived
 
-Nine skills make up the kitchen:
-
 | Skill | Role |
 | --- | --- |
 | [kitchen](SKILL.md) | The standard and the line, from brief to landing |
 | [kitchen-mise-en-place](../kitchen-mise-en-place/SKILL.md) | Preflight before any build |
 | [kitchen-stations](../kitchen-stations/SKILL.md) | Job type to builder to verifier family |
+| [kitchen-taste](../kitchen-taste/SKILL.md) | Design choices left open by the brief and alternatives considered |
 | [kitchen-pass](../kitchen-pass/SKILL.md) | The tasting before a PR leaves |
 | [kitchen-recipes](../kitchen-recipes/SKILL.md) | A fault seen twice becomes a check |
 | [kitchen-clean-as-you-go](../kitchen-clean-as-you-go/SKILL.md) | One PR per station, no leftovers |
@@ -349,7 +348,7 @@ There is no other fleet.
 
 ## 6. Open questions
 
-- **Council and full send as skills.** Should kitchen-council and kitchen-full-send become separate skills beyond the nine? For now they stay inside the nine: council under kitchen-pass, full send under kitchen.
+- **Council and full send as skills.** Should kitchen-council and kitchen-full-send become separate skills? For now they stay in the existing skills, council under kitchen-pass, full send under kitchen.
 - **Verdict covers a patch.** [kitchen-pass](../kitchen-pass/SKILL.md) says a new commit is a new tasting. The patch-id routine lets a verdict stand when a rebase leaves the patch unchanged. Until Alexander decides, kitchen-pass applies.
 - **Writing briefs on mac01.** Claude Code's sandbox on mac01 may not allow writes to `~/.t3/kitchen`. Until that is settled, the PR body mirror carries the brief. Sandbox settings stay unchanged; any change is Alexander's call.
 - **Retro dry run.** One dry run must confirm that a child started with `delegate_task` can `t3_thread_read` its parent thread.
