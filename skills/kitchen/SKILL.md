@@ -16,7 +16,7 @@ The default mode in acedergren repos is poteto mode plus full send. PRs open as 
 | Step | What happens | Skill | Equipment |
 | --- | --- | --- | --- |
 | 1. Brief | Goal, Task, Done when, Scope, Limits, saved verbatim to `~/.t3/kitchen/briefs/<thread-id>.md` | [kitchen-mise-en-place](../kitchen-mise-en-place/SKILL.md) | |
-| 2. Mise en place | Verify skill exists, main is green, job type classified | [kitchen-mise-en-place](../kitchen-mise-en-place/SKILL.md) | |
+| 2. Mise en place | Verify skill exists, main is green, job type classified, [choose build skills](#choose-skills-before-implementation) | [kitchen-mise-en-place](../kitchen-mise-en-place/SKILL.md) | |
 | 3. Station | Builder model for the job type, cooking with pstack | [kitchen-stations](../kitchen-stations/SKILL.md) | `/poteto-mode`, [pstack-models](https://github.com/acedergren/ac-ci/blob/main/.cursor/rules/pstack-models.mdc) |
 | 4. ACCI | CI runs on the ACCI runners | [kitchen-pass](../kitchen-pass/SKILL.md) | [runner classes](https://github.com/acedergren/ac-ci/blob/main/README.md), [runner image](https://github.com/acedergren/ac-ci/blob/main/image/README.md) |
 | 5. Pass | Green required checks plus a verdict from another model family for the current head | [kitchen-pass](../kitchen-pass/SKILL.md) | [APPROVAL_POLICY.md](https://github.com/acedergren/ac-ci/blob/main/APPROVAL_POLICY.md) |
@@ -26,6 +26,17 @@ The default mode in acedergren repos is poteto mode plus full send. PRs open as 
 ```text
 brief -> mise en place -> station (model + pstack) -> ACCI -> pass -> retro -> auto-merge
 ```
+
+## Choose skills before implementation
+
+At mise en place, match the brief to every applicable row. Start these skills before the first edit and pass the same instructions to any builders. Resume existing notes and captures if a station already started them.
+
+| When | Skill | What to do |
+| --- | --- | --- |
+| Any implementation | [kitchen-taste](../kitchen-taste/SKILL.md) | Track choices the brief leaves open as they arise. Collect builders' entries and end the handoff with the choices and alternatives. |
+| Creating or refining visuals, animation or interactive scenes | [kitchen-craft](../kitchen-craft/SKILL.md) | Study references before building. Inspect test renders, get fresh critique, make another pass and inspect the final output. |
+
+For review-only jobs, use the relevant review workflow and skip implementation.
 
 ## Standing rules
 
