@@ -64,6 +64,7 @@ Charlie writes every brief and invokes every kitchen routine on its own judgment
 | [kitchen-stations](../kitchen-stations/SKILL.md) | Job type to builder to verifier family |
 | [kitchen-taste](../kitchen-taste/SKILL.md) | Design choices left open by the brief and alternatives considered |
 | [kitchen-pass](../kitchen-pass/SKILL.md) | The tasting before a PR leaves |
+| [kitchen-physics](../kitchen-physics/SKILL.md) | Physical feedback, contact timing and impact playtests |
 | [kitchen-recipes](../kitchen-recipes/SKILL.md) | A fault seen twice becomes a check |
 | [kitchen-clean-as-you-go](../kitchen-clean-as-you-go/SKILL.md) | One PR per station, no leftovers |
 | [kitchen-craft](../kitchen-craft/SKILL.md) | Reference study, test renders, expert critique and final inspection |

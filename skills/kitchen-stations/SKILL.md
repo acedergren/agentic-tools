@@ -17,6 +17,7 @@ One station, one job. Nobody cooks another station's dish.
 - For graphics, start [kitchen-craft](../kitchen-craft/SKILL.md) before the first build and follow it through export.
 - Out of quota on the station's builder: the job waits. Never hand it to another model.
 - A job that is both graphics and performance: ask Alexander before building.
+- For game feel, start [kitchen-physics](../kitchen-physics/SKILL.md) with a playthrough before editing.
 - Record the station on the PR, as [kitchen-pass](../kitchen-pass/SKILL.md) describes.
 
 ## When to Use
