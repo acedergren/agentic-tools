@@ -15,7 +15,7 @@ These always need Alexander's own yes. No routine, brief or proxy replaces it.
 - Merging a PR by hand or outside the [auto-merge gate](#auto-merge). Agents never use `--admin`.
 - Deploying to production.
 - Releasing to the App Store.
-- Deleting data, evidence, or branches and worktrees outside the [cleanup routine](#commit-and-push-early-clean-up).
+- Deleting data, artifacts, evidence, or branches and worktrees outside the [cleanup routine](#commit-and-push-early-clean-up).
 - Rotating keys.
 - Changing IAM above compartment AC.
 - Spending money beyond his plans.
