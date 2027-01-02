@@ -5,7 +5,7 @@ description: 'Use when a PR is about to be sent to service (marked ready and arm
 
 # Retro
 
-The last station before the plate leaves the kitchen. A PR is marked ready and armed for auto-merge only after this retro returns SEND on the current head.
+The last station before the plate leaves the kitchen. A PR is marked ready and armed for auto-merge only after this retro returns SEND for the current head.
 
 Adapted from Alexander's `thread-retro` skill: acedergren/agentic-tools, `skills/thread-retro/SKILL.md` at commit `f2d8d52`.
 
@@ -23,7 +23,7 @@ The main thread delegates the retro as a T3 child with `delegate_task`, like the
 ```text
 Main thread: <thread-id>
 Brief: ~/.t3/kitchen/briefs/<thread-id>.md
-PR: <number>
+PR: <number>, or none
 Head: <40-character SHA>
 ```
 
@@ -43,9 +43,9 @@ Head: <40-character SHA>
    - **Lowered ambition.** Compare what was asked with what was accepted. A narrower sample, a changed metric or a milestone standing in for the goal lowers ambition unless Alexander approved it.
 5. Reconcile every line against the delivered artifact on the exact head SHA, with run evidence. A claim, a started job or "done" does not count.
 6. Give the verdict.
-   - **SEND.** Every line is delivered, or Alexander replaced, struck or parked it.
-   - **HOLD.** Any line is dropped, unclear or open, or the ambition is lowered. The PR goes back to its station, never to Alexander.
-7. Replace only the `## Retro` section of the PR body and keep every other section, including the original brief mirror. Include the head SHA, the brief source, the ledger and the verdict.
+   - **SEND.** The head had PASS when the retro started, and every line is delivered, or Alexander replaced, struck or parked it.
+   - **HOLD.** The head had no PASS, any line is dropped, unclear or open, or the ambition is lowered. The PR goes back to its station, never to Alexander.
+7. Replace only the `## Retro` section of the PR body and keep every other section, including the original brief mirror. Include the head SHA, the brief source, the ledger and the verdict. Without a PR, put them in your final reply.
 8. End with the verdict as your final reply: `SEND <head SHA>` or `HOLD: <n> items <head SHA>`, with a link to the PR section. Do not post it with `t3_thread_send`.
 
 ```text
@@ -55,9 +55,11 @@ States: delivered, replaced, struck, parked, dropped, unclear, open
 
 ## The gate
 
-The main thread marks the PR ready and arms auto-merge only on a SEND that names its current head. A missing verdict, a failed or cancelled child, or a verdict that names another SHA counts as HOLD. T3 does not enforce this gate. The main thread follows it as a rule.
+The main thread marks the PR ready and arms auto-merge only on a SEND that names its current head or covers it as the [same patch](../kitchen-pass/SKILL.md#same-patch). A missing verdict, a failed or cancelled child, or any other verdict that names another SHA counts as HOLD. T3 does not enforce this gate. The main thread follows it as a rule.
 
 ## Definition of done
+
+A retro without PASS on the head is done when it has reported its ledger and HOLD. SEND needs all of these:
 
 - Every line of the original brief and its changes has evidence on the head SHA.
 - No line is dropped, unclear or open.
@@ -74,7 +76,7 @@ Only then may the PR be marked ready and armed for auto-merge. This is the final
 
 ## When to Use
 
-Load this skill when the verifier has posted PASS on the head SHA. Do NOT load this skill when verification is still pending or failed.
+Load this skill on any trigger above. Do NOT load this skill to verify a PR; use kitchen-pass.
 
 ## Arguments
 
@@ -83,7 +85,7 @@ Main thread ID, brief path, PR number and head SHA.
 ## Anti-Patterns
 
 - NEVER run the retro as a provider-native subagent.
-- NEVER mark a PR ready on HOLD or on a verdict for another SHA.
+- NEVER mark a PR ready on HOLD or on a verdict that does not cover its head.
 
 ## pstack
 

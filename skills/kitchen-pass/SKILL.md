@@ -11,7 +11,7 @@ Nothing leaves without a tasting.
 
 - The verifier's model family differs from every builder family on the PR.
 - It runs as a fresh-context subagent in the owning thread, with no build context. In T3 a verifier never runs in a new thread (Alexander 2026-12-17 17:10).
-- It names the exact head SHA it tasted. A new commit is a new tasting.
+- It names the exact head SHA it tasted. A new commit is a new tasting, unless it is the [same patch](#same-patch).
 - It carries run evidence from the repo's verify skill: commands, outputs and side effects. Green CI alone is not a tasting.
 - It checks the PR against the original brief plus its changes in `~/.t3/kitchen/briefs/<thread-id>.md` from [mise en place](../kitchen-mise-en-place/SKILL.md), not only the current brief. Any line of the original brief that is dropped, unclear or open is a FAIL.
 - Never an Auto or router model as verifier. Name the model.
@@ -22,6 +22,8 @@ Verdict: PASS | PASS+NOTES | FAIL <40-character head SHA>
 Verifier: <model id>
 ```
 
+PASS+NOTES counts as PASS wherever the kitchen skills say PASS.
+
 ## The thermometer
 
 The pass needs both green required checks on the head and the verdict. Required checks run on the ACCI runners: [runner classes](https://github.com/acedergren/ac-ci/blob/main/README.md), [runner image](https://github.com/acedergren/ac-ci/blob/main/image/README.md), [image tag](https://github.com/acedergren/ac-ci/blob/main/infra/variables.tf). The approval rules are in [APPROVAL_POLICY.md](https://github.com/acedergren/ac-ci/blob/main/APPROVAL_POLICY.md) and the workflow guard in [workflow-guard](https://github.com/acedergren/ac-ci/blob/main/docs/workflow-guard.md).
@@ -31,7 +33,7 @@ The pass needs both green required checks on the head and the verdict. Required 
 Record both on every PR, as commit trailers or PR-body fields:
 
 ```text
-Job-type: graphics | performance | everything else
+Job-type: graphics | performance | admin & maintenance | everything else
 Built-by: <model id>, <effort>
 ```
 
@@ -44,23 +46,33 @@ Built-by: <model id>, <effort>
 | Google | Neon |
 | xAI | Grok |
 
+## Same patch
+
+PASS and SEND still count after a sync with `main` when required checks are green on the new head and this skill's script passes in the repo:
+
+```bash
+bash scripts/same-patch.sh <verdict SHA> <head SHA>
+```
+
+It compares `git patch-id --stable` and refuses a conflict resolved by hand. Post its output, which names both SHAs, on the PR. Otherwise taste and retro the new head.
+
 ## Last step: retro
 
-After the verifier's PASS on the head SHA, delegate [kitchen-retro](../kitchen-retro/SKILL.md) with T3 `delegate_task`, never a provider-native subagent, to a model whose family differs from every builder family on the PR. Give it the main thread ID, the brief path, the PR number and the head SHA. The child's final reply is the verdict. Mark the PR ready only on SEND for the current head. A missing verdict, a failed or cancelled child, or a verdict for another SHA is HOLD, and HOLD sends the PR back to its station. T3 does not enforce this gate. The main thread follows it as a rule.
+After the verifier's PASS on the head SHA, delegate [kitchen-retro](../kitchen-retro/SKILL.md) with T3 `delegate_task`, never a provider-native subagent, to a model whose family differs from every builder family on the PR. Give it the main thread ID, the brief path, the PR number and the head SHA. The child's final reply is the verdict. Mark the PR ready only on SEND for the current head. A missing verdict, a failed or cancelled child, or a verdict that does not cover the current head is HOLD, and HOLD sends the PR back to its station. T3 does not enforce this gate. The main thread follows it as a rule.
 
 ## Auto-merge
 
-Full send is the default. Arm GitHub auto-merge only when all three hold on the same head SHA:
+Full send is the default. Arm GitHub auto-merge only when all three hold for the current head:
 
 - required checks are green
-- the verifier from another family has posted PASS or PASS+NOTES for that SHA
-- the retro has returned SEND for that SHA
+- the verifier from another family has posted PASS
+- the retro has returned SEND
 
 ```bash
 gh pr merge <n> --auto --squash --match-head-commit <head SHA>
 ```
 
-Never `--admin`, and never a merge by hand. A new commit drops the gate: run `gh pr merge <n> --disable-auto` before pushing it, then taste and retro the new head. When Alexander asks for full stop, mark the PR ready and stop there.
+Never `--admin`, and never a merge by hand. A new commit drops the gate: run `gh pr merge <n> --disable-auto` before pushing it, or at once when it comes from elsewhere. Rearm when all three hold again. When Alexander asks for full stop, disable auto-merge, mark the PR ready after SEND and stop there.
 
 ### Never auto-merged
 
@@ -83,7 +95,7 @@ Load this skill when a PR has a head SHA ready for verification or auto-merge. D
 
 ## Anti-Patterns
 
-- NEVER accept a verdict that is not pinned to the current head SHA.
+- NEVER accept a verdict that does not name the current head or cover it as the same patch.
 - NEVER use an Auto or router model, or a builder family, as verifier.
 - NEVER auto-merge the never auto-merged cases.
 
