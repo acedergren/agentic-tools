@@ -66,6 +66,7 @@ Charlie writes every brief and invokes every kitchen routine on its own judgment
 | [kitchen-pass](../kitchen-pass/SKILL.md) | The tasting before a PR leaves |
 | [kitchen-recipes](../kitchen-recipes/SKILL.md) | A fault seen twice becomes a check |
 | [kitchen-clean-as-you-go](../kitchen-clean-as-you-go/SKILL.md) | One PR per station, no leftovers |
+| [kitchen-craft](../kitchen-craft/SKILL.md) | Reference study, test renders, expert critique and final inspection |
 | [kitchen-bin-it](../kitchen-bin-it/SKILL.md) | Two failed passes, stop |
 | [kitchen-stars](../kitchen-stars/SKILL.md) | The measures |
 | [kitchen-retro](../kitchen-retro/SKILL.md) | The final check at the pass, before the PR is marked ready |
