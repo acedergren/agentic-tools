@@ -37,7 +37,7 @@ At mise en place, match the brief to every applicable row. Start these skills be
 | Creating, refining, assessing or recommending visuals, animation or interactive scenes | [kitchen-craft](../kitchen-craft/SKILL.md) | Study references before building. Inspect test renders, get fresh critique, make another pass and inspect the final output. |
 | Tuning game feel, weight, contacts or collision feedback | [kitchen-physics](../kitchen-physics/SKILL.md) | Play and capture the original first. Compare matched replays muted and run the ten extra impact rounds before handoff. |
 
-For a landing that both looks and feels wrong, use all three. Capture the original landing once, then use the same camera and inputs to judge both motion and impact. For review-only jobs, use the relevant review workflow and skip implementation. A visual review still starts with the baseline in [kitchen-craft](../kitchen-craft/SKILL.md#establish-a-baseline).
+For a landing that both looks and feels wrong, use both kitchen-craft and kitchen-physics. Capture the original landing once, then use the same camera and inputs to judge both motion and impact. For review-only jobs, use the relevant review workflow and skip implementation. A visual review still starts with the baseline in [kitchen-craft](../kitchen-craft/SKILL.md#establish-a-baseline).
 
 ## Standing rules
 
