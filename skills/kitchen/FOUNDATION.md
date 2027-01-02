@@ -247,11 +247,11 @@ This routine lives in [kitchen-clean-as-you-go](../kitchen-clean-as-you-go/SKILL
 
 - **Trigger.** A PR is behind or conflicted, built on an older architecture, or resumed from an old thread.
 - **Steps.**
-  1. Record the head before any rebase.
+  1. Record the head before you change the branch.
   2. Read the goal, reviews, diff and base changes since the branch diverged.
   3. Choose modernize, rework or close.
-  4. Rebase in a disposable worktree if needed, compare with `git range-diff` and run focused checks.
-  5. Push to the job's own PR branch only. Sync by merging `main`. A force-push waits for Alexander's yes.
+  4. Sync by merging `main` and run focused checks. A rebase needs a force-push, which waits for Alexander's yes.
+  5. Push to the job's own PR branch only.
   6. Closing needs Alexander's yes.
 - **Done.** The disposition is stated first with evidence, and a verdict covers the new head.
 
