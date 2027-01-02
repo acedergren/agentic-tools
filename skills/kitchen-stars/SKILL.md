@@ -66,7 +66,7 @@ def family: ascii_downcase
 
 ## First-pass PASS rate
 
-Merged PRs whose first verdict is PASS and names the head that merged (`headRefOid`), divided by merged PRs with at least one verdict, over the window. A fix pushed after the first tasting makes the PR a miss.
+Merged PRs whose first verdict is PASS and names the head that merged (`headRefOid`) or covers it as the [same patch](../kitchen-pass/SKILL.md#same-patch), divided by merged PRs with at least one verdict, over the window. A fix pushed after the first tasting makes the PR a miss.
 
 ## Escapes after merge
 

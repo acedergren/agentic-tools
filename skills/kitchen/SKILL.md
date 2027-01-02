@@ -9,7 +9,7 @@ Every plate is the same every night. Every job runs the same line, and no step i
 
 Read [FOUNDATION.md](FOUNDATION.md) for the aspiration, the hard limits that need Alexander's yes, the saved invocations Charlie puts in briefs, the routines and the brigade.
 
-The default mode is poteto mode plus full send. A PR that clears the gate auto-merges. Full stop, which stops at a ready PR, runs only when Alexander asks for it.
+The default mode in acedergren repos is poteto mode plus full send. PRs open as drafts, and a PR that clears the gate auto-merges. Full stop, which stops at a ready PR, runs only when Alexander asks for it.
 
 ## The line
 
@@ -20,8 +20,8 @@ The default mode is poteto mode plus full send. A PR that clears the gate auto-m
 | 3. Station | Builder model for the job type, cooking with pstack | [kitchen-stations](../kitchen-stations/SKILL.md) | `/poteto-mode`, [pstack-models](https://github.com/acedergren/ac-ci/blob/main/.cursor/rules/pstack-models.mdc) |
 | 4. ACCI | CI runs on the ACCI runners | [kitchen-pass](../kitchen-pass/SKILL.md) | [runner classes](https://github.com/acedergren/ac-ci/blob/main/README.md), [runner image](https://github.com/acedergren/ac-ci/blob/main/image/README.md) |
 | 5. Pass | Green required checks plus a fresh verdict from another model family on the exact head | [kitchen-pass](../kitchen-pass/SKILL.md) | [APPROVAL_POLICY.md](https://github.com/acedergren/ac-ci/blob/main/APPROVAL_POLICY.md) |
-| 6. Retro | Final check at the pass, delegated with `delegate_task` to another model family: every line of the original brief delivered, nothing dropped, ambition not lowered. Only SEND on the current head marks the PR ready | [kitchen-retro](../kitchen-retro/SKILL.md) | |
-| 7. Auto-merge | Arm GitHub auto-merge (`gh pr merge --auto --squash`, never `--admin`) only when required checks are green, a verifier from another family posted PASS or PASS+NOTES, and the retro returned SEND, all for the same head SHA. A new commit drops the gate. The never auto-merged cases in [FOUNDATION.md](FOUNDATION.md#never-auto-merged) wait for Alexander | [kitchen-pass](../kitchen-pass/SKILL.md) | [AGENTS.md](https://github.com/acedergren/ac-ci/blob/main/AGENTS.md) |
+| 6. Retro | Final check at the pass, delegated with `delegate_task` to another model family: every line of the original brief delivered, nothing dropped, ambition not lowered. Only SEND marks the PR ready | [kitchen-retro](../kitchen-retro/SKILL.md) | |
+| 7. Auto-merge | Arm GitHub auto-merge (`gh pr merge --auto --squash`, never `--admin`) only when required checks are green, a verifier from another family posted PASS and the retro returned SEND, all for the current head. The never auto-merged cases in [FOUNDATION.md](FOUNDATION.md#never-auto-merged) wait for Alexander | [kitchen-pass](../kitchen-pass/SKILL.md) | [AGENTS.md](https://github.com/acedergren/ac-ci/blob/main/AGENTS.md) |
 
 ```text
 brief -> mise en place -> station (model + pstack) -> ACCI -> pass -> retro -> auto-merge
@@ -50,7 +50,8 @@ None. Read the job's brief and repo instead.
 ## Anti-Patterns
 
 - NEVER skip mise en place because the change looks small.
-- NEVER merge with `--admin`, force-push, or merge by hand.
+- NEVER merge with `--admin` or by hand.
+- NEVER force-push without Alexander's yes.
 - NEVER let the builder's own family verify its work.
 
 ## pstack
@@ -67,4 +68,4 @@ Run from the root of an ac-ci checkout on `main`:
 bash .cursor/install-pstack-skills.sh --refresh
 ```
 
-It links pstack and this pack into `.agents/skills`. When `~/.agents/skills` exists it copies the pack there, and when `~/.claude/skills` also exists it links each kitchen skill to that copy. Cursor reads the pack from `.cursor/skills` directly. Rerunning it changes nothing.
+It links pstack and copies this pack into `.agents/skills`. When `~/.agents/skills` exists it copies the pack there, and when `~/.claude/skills` also exists it links each kitchen skill to that copy. It refuses to overwrite a kitchen skill that differs from the installed version. `--check` only compares.

@@ -10,7 +10,7 @@ A fault seen twice becomes a recipe: a rule, lint, test or check. A reminder is 
 1. Run `/correct`.
 2. Fix at the highest level that works: architecture first, then types, then a lint whose error names the fix, then a test, docs last.
 3. Prove the new check fails on the real past mistake before you keep it.
-4. Ship the check in its own PR through [the pass](../kitchen-pass/SKILL.md).
+4. Ship the check in its own PR through [the pass](../kitchen-pass/SKILL.md). That PR deletes the text the check replaces.
 
 ## When to Use
 
