@@ -41,7 +41,7 @@ Nothing goes on the stove until the station is set. Check all four before the fi
 
 If any check fails, stop now and say which one. Do not stop halfway through a build for something this list would have caught.
 
-Before the first implementation choice, start [kitchen-taste](../kitchen-taste/SKILL.md) and carry the list through handoff.
+Before the first implementation choice, start every skill that matches the brief in [Choose skills before implementation](../kitchen/SKILL.md#choose-skills-before-implementation).
 
 ## When to Use
 

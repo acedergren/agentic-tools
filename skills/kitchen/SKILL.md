@@ -34,13 +34,12 @@ At mise en place, match the brief to every applicable row. Start these skills be
 | When | Skill | What to do |
 | --- | --- | --- |
 | Any implementation | [kitchen-taste](../kitchen-taste/SKILL.md) | Track choices the brief leaves open as they arise. Collect builders' entries and end the handoff with the choices and alternatives. |
-| Creating or refining visuals, animation or interactive scenes | [kitchen-craft](../kitchen-craft/SKILL.md) | Study references before building. Inspect test renders, get fresh critique, make another pass and inspect the final output. |
+| Creating, refining, assessing or recommending visuals, animation or interactive scenes | [kitchen-craft](../kitchen-craft/SKILL.md) | Study references before building. Inspect test renders, get fresh critique, make another pass and inspect the final output. |
 
-For review-only jobs, use the relevant review workflow and skip implementation.
+For review-only jobs, use the relevant review workflow and skip implementation. A visual review still starts with the baseline in [kitchen-craft](../kitchen-craft/SKILL.md#establish-a-baseline).
 
 ## Standing rules
 
-- [kitchen-taste](../kitchen-taste/SKILL.md) runs throughout implementation. Track open design choices and report them with alternatives at handoff.
 - [kitchen-recipes](../kitchen-recipes/SKILL.md): a fault seen twice becomes a check.
 - [kitchen-clean-as-you-go](../kitchen-clean-as-you-go/SKILL.md): one PR per station, no leftovers.
 - [kitchen-bin-it](../kitchen-bin-it/SKILL.md): two failed passes on one dish, stop.
