@@ -38,6 +38,7 @@ SKILLS=(
   "kitchen-craft"
   "kitchen-mise-en-place"
   "kitchen-pass"
+  "kitchen-physics"
   "kitchen-recipes"
   "kitchen-retro"
   "kitchen-stars"
